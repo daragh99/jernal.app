@@ -1,6 +1,11 @@
 from rest_framework import generics, permissions
+from rest_framework_simplejwt.views import TokenObtainPairView
 
-from .serializers import UserRegistrationSerializer, UserSerializer
+from .serializers import EmailTokenObtainPairSerializer, UserRegistrationSerializer, UserSerializer
+
+
+class EmailTokenObtainPairView(TokenObtainPairView):
+    serializer_class = EmailTokenObtainPairSerializer
 
 
 class UserRegistrationView(generics.CreateAPIView):
